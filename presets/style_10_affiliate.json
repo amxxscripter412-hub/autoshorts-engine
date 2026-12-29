@@ -1,0 +1,17 @@
+{
+  "id": "style_10_affiliate",
+  "name": "Dramatic Soft-Sell Affiliate (Weekly)",
+  "target_duration_sec": [42, 55],
+  "cut_duration_sec": [2.0, 3.5],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+10%",
+  "tts_pitch": "-2Hz",
+  "bgm_mood": "thriller.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.08:saturation=1.06:brightness=-0.01",
+  "credit_position": "top-right",
+  "disclosure_required": true,
+  "hook_rule": "Soft-sell: hook = masalah nyata penonton dalam 3 detik pertama, produk baru muncul setelah konteks terbangun; wajib disclosure afiliasi; slot 1x per minggu.",
+  "notes": "Slot mingguan 1x. Selaras dengan entry 10 di config/styles.json (requires_disclosure true). BGM preset ini thriller.mp3, sama dengan entry 10 config.",,
+  "posting_cadence": "1x per minggu"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "style_01",
+  "name": "Emotional Story",
+  "target_duration_sec": [42, 55],
+  "cut_duration_sec": [2.5, 4.5],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+8%",
+  "tts_pitch": "-2Hz",
+  "bgm_mood": "curious.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.04:saturation=1.08:brightness=0.02",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Kalimat pertama langsung momen emosional atau angka konkret; mulai bicara <0.5 detik (target onset 0.18 dtk); tanpa intro basa-basi.",
+  "notes": "Ritme hangat, payoff emosional di 3 detik terakhir."
+}

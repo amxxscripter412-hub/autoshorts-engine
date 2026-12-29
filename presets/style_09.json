@@ -1,0 +1,16 @@
+{
+  "id": "style_09",
+  "name": "Local Archive Documentary",
+  "target_duration_sec": [40, 55],
+  "cut_duration_sec": [3.0, 4.5],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+8%",
+  "tts_pitch": "-4Hz",
+  "bgm_mood": "thriller.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.08:saturation=0.88:brightness=0.0,colorbalance=rs=0.05:gs=0.02:bs=-0.05",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Nuansa arsip/hewan lokal Indonesia; gaya lugas non-kaku; hook = detail lokasi atau tahun nyata di kalimat pertama.",
+  "notes": "Dokumenter arsip lokal; grade sedikit desaturated hangat."
+}

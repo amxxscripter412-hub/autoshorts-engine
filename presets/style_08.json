@@ -1,0 +1,16 @@
+{
+  "id": "style_08",
+  "name": "Seamless Loop Explainer",
+  "target_duration_sec": [32, 45],
+  "cut_duration_sec": [2.0, 3.5],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+12%",
+  "tts_pitch": "-2Hz",
+  "bgm_mood": "curious.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.05:saturation=1.08:brightness=0.01",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Kalimat terakhir wajib nyambung mulus ke kalimat hook pertama (loop); hook = pertanyaan/paradoks yang dijawab di akhir.",
+  "notes": "Retensi tinggi: penonton masuk lagi ke hook awal tanpa sadar jeda."
+}

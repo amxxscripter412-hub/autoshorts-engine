@@ -1,0 +1,16 @@
+{
+  "id": "style_07",
+  "name": "Tight Top 5 Countdown",
+  "target_duration_sec": [38, 53],
+  "cut_duration_sec": [2.0, 3.0],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+14%",
+  "tts_pitch": "-1Hz",
+  "bgm_mood": "epic.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.09:saturation=1.10:brightness=-0.01",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Buka dengan '#5' langsung tanpa intro; total durasi wajib di bawah 55 detik; buang semua kalimat bertele-tele.",
+  "notes": "Countdown padat anti bertele-tele; satu fakta per peringkat."
+}

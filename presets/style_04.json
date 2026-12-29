@@ -1,0 +1,16 @@
+{
+  "id": "style_04",
+  "name": "Paradox Anatomy Listicle",
+  "target_duration_sec": [45, 65],
+  "cut_duration_sec": [2.5, 4.0],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+12%",
+  "tts_pitch": "-2Hz",
+  "bgm_mood": "curious.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.06:saturation=1.12:brightness=0.01",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Hook = fakta ekstrem/paradoks anatomis dengan angka konkret di kalimat pertama; tempo padat tanpa jeda.",
+  "notes": "Listicle anatomi hewan; tiap poin satu fakta, tanpa basa-basi."
+}

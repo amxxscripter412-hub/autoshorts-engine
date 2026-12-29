@@ -1,0 +1,3 @@
+date,style_id,slug,title,engine,status,views_48h,viewed_vs_swiped_pct,apv_pct,comments,notes
+2026-12-29,3,katak-kayu,Katak Kayu: Membeku 6 Bulan Lalu Bangun Lagi,autoshorts-engine/run_pipeline.py,READY_TO_UPLOAD,,,,,video=output/yt_shorts/S03_2026-12-29_katak-kayu.mp4; slides=7; fb=output/fb_posts/S03_2026-12-29_katak-kayu_fb.txt; metadata=output/yt_shorts/metadata.txt
+2026-12-29,3,katak-kayu-v2,Katak Kayu: Membeku 6 Bulan Lalu Bangun Lagi,autoshorts-engine/run_pipeline.py,READY_TO_UPLOAD,,,,,video=output/yt_shorts/S03_2026-12-29_katak-kayu-v2.mp4; slides=7; fb=output/fb_posts/S03_2026-12-29_katak-kayu-v2_fb.txt; metadata=output/yt_shorts/metadata.txt

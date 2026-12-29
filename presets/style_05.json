@@ -1,0 +1,16 @@
+{
+  "id": "style_05",
+  "name": "Sound Comparison",
+  "target_duration_sec": [35, 50],
+  "cut_duration_sec": [2.0, 3.0],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+12%",
+  "tts_pitch": "-2Hz",
+  "bgm_mood": "upbeat.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.05:saturation=1.10:brightness=0.0",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Hook = bandingkan dua suara/reaksi hewan dalam satu kalimat singkat; cut tegas mengikuti pergantian suara.",
+  "notes": "Perbandingan suara/reaksi; jaga ritme cut tegas dan label A vs B di layar."
+}

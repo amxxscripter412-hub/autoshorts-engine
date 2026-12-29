@@ -1,0 +1,16 @@
+{
+  "id": "style_06",
+  "name": "Fast Q&A Skit",
+  "target_duration_sec": [35, 50],
+  "cut_duration_sec": [2.0, 3.0],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+16%",
+  "tts_pitch": "+4Hz",
+  "bgm_mood": "upbeat.mp3",
+  "subtitle_words_per_popup": 2,
+  "color_grade": "eq=contrast=1.06:saturation=1.15:brightness=0.01",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Buka dengan pertanyaan mengejutkan <0.5 detik, jawab di segmen berikutnya; subtitle ngebut maksimal 2 kata per pop-up.",
+  "notes": "Tanya jawab cepat penuh energi; tiap jawaban satu fakta."
+}

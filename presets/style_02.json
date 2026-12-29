@@ -1,0 +1,16 @@
+{
+  "id": "style_02",
+  "name": "3-Act Conflict Drama",
+  "target_duration_sec": [45, 60],
+  "cut_duration_sec": [2.0, 3.5],
+  "voice": "id-ID-ArdiNeural",
+  "tts_rate": "+11%",
+  "tts_pitch": "-3Hz",
+  "bgm_mood": "thriller.mp3",
+  "subtitle_words_per_popup": 3,
+  "color_grade": "eq=contrast=1.10:saturation=1.05:brightness=-0.01",
+  "credit_position": "top-right",
+  "disclosure_required": false,
+  "hook_rule": "Hook = konflik langsung (predator vs mangsa / klaim vs kenyataan) di 3 detik pertama; tiap babak berakhir cliffhanger.",
+  "notes": "Cut cepat 2-3.5 dtk; struktur 3 babak: ancaman, taruhan, hasil."
+}

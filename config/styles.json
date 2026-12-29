@@ -1,0 +1,122 @@
+{
+  "1": {
+    "name": "3-Act Wildlife Thriller",
+    "target_sec": [50, 65],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-3Hz",
+    "bgm": "thriller.mp3",
+    "max_cut_sec": 4.0,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#FF3B30"
+  },
+  "2": {
+    "name": "Paradox Anatomy",
+    "target_sec": [55, 75],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+9%",
+    "pitch": "-2Hz",
+    "bgm": "curious.mp3",
+    "max_cut_sec": 4.5,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#FFD60A"
+  },
+  "3": {
+    "name": "Seamless Fact-Loop",
+    "target_sec": [32, 42],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "-2Hz",
+    "bgm": "curious.mp3",
+    "max_cut_sec": 3.5,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#30D158"
+  },
+  "4": {
+    "name": "Comment-Bait Ranking",
+    "target_sec": [24, 32],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+15%",
+    "pitch": "+0Hz",
+    "bgm": "upbeat.mp3",
+    "max_cut_sec": 3.8,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#FFD60A"
+  },
+  "5": {
+    "name": "Bang vs Coy Dual-Voice Skit",
+    "target_sec": [38, 50],
+    "voices": {
+      "bang": { "voice": "id-ID-ArdiNeural", "rate": "+6%", "pitch": "-4Hz", "color": "#FFD60A" },
+      "coy": { "voice": "id-ID-ArdiNeural", "rate": "+16%", "pitch": "+12Hz", "color": "#64D2FF" }
+    },
+    "bgm": "curious.mp3",
+    "max_cut_sec": 4.0,
+    "allow_clip_audio": false
+  },
+  "6": {
+    "name": "Audio-Contrast Evolved",
+    "target_sec": [45, 60],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-1Hz",
+    "bgm": "",
+    "max_cut_sec": 4.5,
+    "allow_clip_audio": true,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#BF5AF2"
+  },
+  "7": {
+    "name": "Local Cryptid & Archive File",
+    "target_sec": [40, 55],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+8%",
+    "pitch": "-4Hz",
+    "bgm": "thriller.mp3",
+    "max_cut_sec": 4.5,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#FF9F0A"
+  },
+  "8": {
+    "name": "Tightened Rescue/Clash",
+    "target_sec": [45, 60],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "-2Hz",
+    "bgm": "epic.mp3",
+    "max_cut_sec": 3.5,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#FF453A"
+  },
+  "9": {
+    "name": "Micro-Mythbuster + Top 3 Clutch",
+    "target_sec": [45, 65],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-2Hz",
+    "bgm": "epic.mp3",
+    "max_cut_sec": 4.2,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#5E5CE6"
+  },
+  "10": {
+    "name": "Dramatic Soft-Sell Affiliate (Weekly)",
+    "target_sec": [42, 55],
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-2Hz",
+    "bgm": "thriller.mp3",
+    "max_cut_sec": 3.5,
+    "allow_clip_audio": false,
+    "subtitle_color": "#FFFFFF",
+    "accent_color": "#30D158",
+    "requires_disclosure": true
+  }
+}
