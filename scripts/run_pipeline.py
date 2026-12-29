@@ -141,6 +141,8 @@ def main():
     parser.add_argument("--preset", default="ultrafast")
     parser.add_argument("--max-clips", type=int, default=8)
     parser.add_argument("--clean", action="store_true", help="Hapus isi sementara work/ setelah output terverifikasi")
+    parser.add_argument("--fast-preview", action="store_true",
+                        help="Render preview cepat (preset ultrafast, kualitas lebih rendah)")
     args = parser.parse_args()
 
     sys.path.insert(0, str(SCRIPTS))
@@ -247,6 +249,8 @@ def main():
     bgm_name = str(style.get("bgm", "") or "")
     if bgm_name:
         render_cmd += ["--bgm", bgm_name]
+    if args.fast_preview:
+        render_cmd += ["--fast-preview"]
     if style.get("color_grade"):
         render_cmd += ["--grade", str(style["color_grade"])]
     run_step("5/10 render_short", render_cmd, timings)

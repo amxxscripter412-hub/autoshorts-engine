@@ -24,6 +24,8 @@ Sumber visual **HANYA** boleh mengikuti urutan prioritas ini:
 Referensi preset: semua file JSON di `presets/` (disinkronkan dengan `config/styles.json`).
 Referensi setup sosmed (panduan saja, bukan auto-publish): `docs/publishing_setup.md`.
 Bundel khusus Claude Free Projects: `docs/CLAUDE_PROJECT_PACK.md`.
+Referensi jadwal round-robin 4 AI worker (cloud): `config/schedule.json`.
+Referensi panduan worker cloud: `docs/GEMINI_TASK_PACK.md`, `docs/QWEN_WORKER_PACK.md`.
 
 ---
 
@@ -32,7 +34,7 @@ Bundel khusus Claude Free Projects: `docs/CLAUDE_PROJECT_PACK.md`.
 Pelanggaran salah satu poin ini dianggap **GAGAL**:
 1. **DILARANG** memakai, menyarankan, atau mengembalikan API **Pexels**, **Pixabay**, atau **Wikimedia Commons**.
 2. **DILARANG** membuat/menjalankan setup **Kaggle GPU** atau generator video AI (kecuali diminta ulang secara eksplisit oleh user di sesi baru).
-3. **DILARANG** menginstall atau menjalankan secara lokal di PC ini (Intel i5-650, RAM 4GB DDR3, Windows 10): `moviepy`, `remotion`, atau `docker`.
+3. **DILARANG** menginstall atau menjalankan secara lokal di PC ini (Intel i5-650, RAM 4GB DDR3, Windows 10): `moviepy`, `remotion`, atau `docker`. **Pengecualian cloud/remote (SESUAI manifest yang sudah ada):** `hyperframes` (`package.json`), `openai-whisper` / `large-v3` (`requirements.txt`), dan headless Chromium **DIIZINKAN** di environment cloud/remote, bukan di PC lokal ini.
 4. **DILARANG** mengubah atau menghapus file di luar `D:\Freebuff\autoshorts-engine` (misal `Program.cs` atau folder `kaggle-*`).
 5. **DILARANG** melakukan auto-publish ke akun sosial media publik. Semua output wajib berstatus `MANUAL_REVIEW / PRIVATE`.
 6. **DILARANG** meloloskan klip dengan watermark/domain stock (`videoblocks`, `shutterstock`, `storyblocks`, `getty`, `istock`, `pond5`, `envato`, `vecteezy`, `watermark`) atau slideshow statis.
@@ -66,3 +68,19 @@ python scripts/run_pipeline.py --script work/<nama_script>.json --slug <slug-uni
 # 3. Validasi sintaks cepat bila mengedit script
 python -m py_compile scripts/*.py
 ```
+
+---
+
+## 6. Bukti Eksekusi Wajib (`X/X` skill dipakai semua)
+
+Setiap AI yang mengerjakan tugas di repo ini wajib melampirkan bukti eksekusi dengan format berikut:
+
+1. **Jumlah skill ditemukan:** sebutkan total file `SKILL.md` di `.agents/skills/` (mis. `12/12`).
+2. **Daftar skill + 1 baris penerapan:** sebutkan nama folder skill + ringkasan 1 baris apa yang diterapkan.
+3. **Preset & sumber klip:** sebutkan `style_id`, nama preset, dan sumber klip (manual / `source_clips` / fallback search) yang dipakai.
+4. **Hasil validasi:** hasil `lint_script.py` (error/warning) dan validasi JSON.
+5. **Cek teknis:** minimal sebutkan `LUFS`, resolusi, fps, durasi, dan status render.
+6. **Audit POV penonton manusia:** 1-3 kalimat apakah naskah terasa natural untuk manusia (bukan AI slop).
+7. **Status Git:** hasil `git status` (pastikan `_vendor_skills/`, `.venv/`, `.env`, `work/`, `output/` tidak ikut).
+
+Jika salah satu poin di atas tidak bisa dibuktikan, pekerjaan dianggap belum selesai.

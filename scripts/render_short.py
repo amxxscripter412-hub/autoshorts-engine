@@ -175,7 +175,11 @@ def main():
     parser.add_argument("--grade", default=DEFAULT_GRADE, help="Filter color grade ringan FFmpeg")
     parser.add_argument("--min-cut", type=float, default=2.0)
     parser.add_argument("--max-cut", type=float, default=4.5)
+    parser.add_argument("--fast-preview", action="store_true",
+                        help="Render preview cepat (preset ultrafast)")
     args = parser.parse_args()
+    if args.fast_preview:
+        args.preset = "ultrafast"
 
     clips_dir = Path(args.clips)
     audio_path = Path(args.audio).resolve()

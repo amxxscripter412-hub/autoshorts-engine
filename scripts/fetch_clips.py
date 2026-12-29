@@ -126,7 +126,8 @@ def is_static_metrics(metrics) -> bool:
     return mean < STATIC_THRESHOLD or moving < STATIC_MOVING_FRACTION
 
 
-def download_section(url: str, out_dir: Path, stem: str, start: float = 0.0, end: float = DEFAULT_SECTION_SEC):
+def download_section(url: str, out_dir: Path, stem: str, start: float = 0.0, end: float = DEFAULT_SECTION_SEC,
+                     sponsorblock: bool = False):
     out_dir = Path(out_dir)
     tmpl = str(out_dir / f"{stem}.%(ext)s")
     end = max(end, start + 2)
@@ -137,6 +138,9 @@ def download_section(url: str, out_dir: Path, stem: str, start: float = 0.0, end
         "--merge-output-format", "mp4", "--remux-video", "mp4",
         "--write-info-json", "-o", tmpl,
     ]
+    if sponsorblock:
+        # SponsorBlock API publik via yt-dlp (tanpa API key).
+        cmd += ["--sponsorblock-remove", "sponsor,selfpromo,intro,outro"]
     if start > 0:
         cmd += ["--force-keyframes-at-cuts"]
     res = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
@@ -156,6 +160,26 @@ def download_section(url: str, out_dir: Path, stem: str, start: float = 0.0, end
         except Exception:
             info = {}
     return files[0], info
+
+
+def fetch_auto_subs(url: str, out_dir: Path, stem: str, langs: str = "id,en"):
+    """Unduh auto-subtitle (yt-dlp --write-auto-subs --skip-download) untuk referensi pacing."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cmd = ytdlp_cmd() + [
+        url, "--no-playlist", "--no-warnings", "--skip-download",
+        "--write-auto-subs", "--sub-langs", langs, "--sub-format", "srt",
+        "-o", str(out_dir / f"{stem}.%(ext)s"),
+    ]
+    try:
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        if res.returncode != 0:
+            print(f"[WARN] Auto-subs gagal untuk {url}: {(res.stderr or '').strip().splitlines()[-1:]}")
+            return []
+    except Exception as e:
+        print(f"[WARN] Auto-subs gagal untuk {url}: {e}")
+        return []
+    return sorted(str(p) for p in out_dir.glob(f"{stem}*.srt"))
 
 
 def search_candidates(query: str, limit: int = 6):
@@ -343,6 +367,10 @@ def main():
     parser.add_argument("--manual-dir", default="", help="Folder klip manual (default: <out>/manual)")
     parser.add_argument("--max", type=int, default=8)
     parser.add_argument("--used-log", default=USED_LOG_DEFAULT)
+    parser.add_argument("--sponsorblock", action="store_true",
+                        help="Buang segmen sponsor/selfpromo/intro/outro via SponsorBlock publik (tanpa key)")
+    parser.add_argument("--auto-subs", action="store_true",
+                        help="Unduh auto-subtitle yt-dlp (--write-auto-subs --skip-download) ke <out>/subs")
     args = parser.parse_args()
 
     data = None
@@ -394,7 +422,7 @@ def main():
         end = float(entry.get("end")) if entry.get("end") is not None else start + DEFAULT_SECTION_SEC
         print(f"[INFO] Unduh URL eksplisit #{ei + 1}: {url} (potongan {ts(start)}-{ts(end)})")
         try:
-            fpath, info = download_section(url, out_dir, f"tmp_src_e{ei}", start, end)
+            fpath, info = download_section(url, out_dir, f"tmp_src_e{ei}", start, end, args.sponsorblock)
         except Exception as e:
             print(f"[WARN] Gagal unduh URL eksplisit #{ei + 1}: {e}")
             explicit_cache[ei] = result
@@ -494,7 +522,7 @@ def main():
             tried += 1
             title_short = str(info.get("title") or "?")[:50]
             try:
-                fpath, finfo = download_section(url, out_dir, f"tmp_search_{saved + 1:02d}_{tried}", 0, DEFAULT_SECTION_SEC)
+                fpath, finfo = download_section(url, out_dir, f"tmp_search_{saved + 1:02d}_{tried}", 0, DEFAULT_SECTION_SEC, args.sponsorblock)
             except Exception as e:
                 print(f"[WARN] Gagal unduh kandidat '{title_short}': {e}")
                 continue
@@ -531,6 +559,15 @@ def main():
             break
         if not ok:
             print(f"[WARN] Slot {sid} ({kw}) tidak mendapat klip.")
+
+    # Auto-subs opsional untuk referensi pacing (tidak dipakai render)
+    if args.auto_subs:
+        sub_dir = out_dir / "subs"
+        for n, page_url in enumerate(sorted(used), 1):
+            if page_url.startswith("http"):
+                got = fetch_auto_subs(page_url, sub_dir, f"ref_{n:02d}")
+                if got:
+                    print(f"[OK] Auto-subs ref_{n:02d}: {len(got)} file")
 
     # Bersihkan file sementara
     for tmp in list(out_dir.glob("tmp_*")) + list(out_dir.glob("*.info.json")):
