@@ -32,7 +32,7 @@ Bundel khusus Claude Free Projects: `docs/CLAUDE_PROJECT_PACK.md`.
 Pelanggaran salah satu poin ini dianggap **GAGAL**:
 1. **DILARANG** memakai, menyarankan, atau mengembalikan API **Pexels**, **Pixabay**, atau **Wikimedia Commons**.
 2. **DILARANG** membuat/menjalankan setup **Kaggle GPU** atau generator video AI (kecuali diminta ulang secara eksplisit oleh user di sesi baru).
-3. **DILARANG** menginstall atau menjalankan secara lokal di PC ini (Intel i5-650, RAM 4GB DDR3, Windows 10): `moviepy`, `whisper-large`, `remotion`, headless `chromium`, atau `docker`.
+3. **DILARANG** menginstall atau menjalankan secara lokal di PC ini (Intel i5-650, RAM 4GB DDR3, Windows 10): `moviepy`, `remotion`, atau `docker`.
 4. **DILARANG** mengubah atau menghapus file di luar `D:\Freebuff\autoshorts-engine` (misal `Program.cs` atau folder `kaggle-*`).
 5. **DILARANG** melakukan auto-publish ke akun sosial media publik. Semua output wajib berstatus `MANUAL_REVIEW / PRIVATE`.
 6. **DILARANG** meloloskan klip dengan watermark/domain stock (`videoblocks`, `shutterstock`, `storyblocks`, `getty`, `istock`, `pond5`, `envato`, `vecteezy`, `watermark`) atau slideshow statis.
