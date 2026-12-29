@@ -2,6 +2,7 @@ config/.env
 .env
 .venv/
 _vendor_skills/
+node_modules/
 __pycache__/
 *.pyc
 work/
